@@ -1,0 +1,953 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Privacy Policy — WOW Browser</title>
+  <meta name="description" content="Official Privacy Policy for WOW Browser (com.wowbrowser.app). Learn how WOW Browser handles local device data, permissions, security, third-party services, and your privacy controls." />
+  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#0d1117" media="(prefers-color-scheme: dark)" />
+  <style>
+    :root {
+      color-scheme: light dark;
+      --bg: #ffffff;
+      --bg-subtle: #f6f8fa;
+      --bg-nav: rgba(255, 255, 255, 0.9);
+      --fg: #1f2328;
+      --fg-secondary: #424a53;
+      --muted: #656d76;
+      --border: #d8dee4;
+      --border-soft: #eaeef2;
+      --accent: #0969da;
+      --accent-soft: #ddf4ff;
+      --accent-border: rgba(9, 105, 218, 0.25);
+      --success: #1a7f37;
+      --success-soft: #dafbe1;
+      --warning: #9a6700;
+      --warning-soft: #fff8c5;
+      --code-bg: #f3f4f6;
+      --radius: 10px;
+    }
+
+    html[data-theme="dark"] {
+      --bg: #0d1117;
+      --bg-subtle: #161b22;
+      --bg-nav: rgba(13, 17, 23, 0.9);
+      --fg: #e6edf3;
+      --fg-secondary: #b1bac4;
+      --muted: #8b949e;
+      --border: #30363d;
+      --border-soft: #21262d;
+      --accent: #58a6ff;
+      --accent-soft: rgba(56, 139, 253, 0.14);
+      --accent-border: rgba(88, 166, 255, 0.3);
+      --success: #3fb950;
+      --success-soft: rgba(63, 185, 80, 0.14);
+      --warning: #d29922;
+      --warning-soft: rgba(210, 153, 34, 0.14);
+      --code-bg: #1f242c;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      html:not([data-theme="light"]) {
+        --bg: #0d1117;
+        --bg-subtle: #161b22;
+        --bg-nav: rgba(13, 17, 23, 0.9);
+        --fg: #e6edf3;
+        --fg-secondary: #b1bac4;
+        --muted: #8b949e;
+        --border: #30363d;
+        --border-soft: #21262d;
+        --accent: #58a6ff;
+        --accent-soft: rgba(56, 139, 253, 0.14);
+        --accent-border: rgba(88, 166, 255, 0.3);
+        --success: #3fb950;
+        --success-soft: rgba(63, 185, 80, 0.14);
+        --warning: #d29922;
+        --warning-soft: rgba(210, 153, 34, 0.14);
+        --code-bg: #1f242c;
+      }
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--fg);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans", Helvetica, Arial, sans-serif;
+      font-size: 15.5px;
+      line-height: 1.75;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Clean Docs Topbar (Via Docs style) */
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: var(--bg-nav);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border-soft);
+    }
+
+    .navbar-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 12px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--fg);
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 1rem;
+      letter-spacing: -0.01em;
+    }
+
+    .brand-mark {
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      display: grid;
+      place-items: center;
+      background: var(--accent);
+      flex-shrink: 0;
+    }
+
+    .brand-divider {
+      color: var(--border);
+      font-weight: 400;
+      margin: 0 2px;
+    }
+
+    .brand-doc {
+      font-weight: 500;
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .nav-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      height: 34px;
+      padding: 0 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--fg-secondary);
+      font-size: 0.84rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: border-color 0.15s ease, color 0.15s ease, background 0.15s ease;
+    }
+
+    .nav-btn:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+      background: var(--bg-subtle);
+    }
+
+    /* Two-column documentation container */
+    .page-shell {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 36px 24px 80px;
+      display: grid;
+      grid-template-columns: 240px minmax(0, 1fr);
+      gap: 48px;
+      align-items: start;
+    }
+
+    /* Left Docs Outline Sidebar */
+    .doc-sidebar {
+      position: sticky;
+      top: 76px;
+      border-right: 1px solid var(--border-soft);
+      padding-right: 18px;
+    }
+
+    .sidebar-heading {
+      margin: 0 0 10px;
+      font-size: 0.74rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+    }
+
+    .sidebar-nav {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .sidebar-link {
+      display: block;
+      padding: 6px 10px;
+      border-left: 2px solid transparent;
+      border-radius: 0 6px 6px 0;
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 0.86rem;
+      line-height: 1.45;
+      transition: color 0.15s ease, border-color 0.15s ease, background 0.15s ease;
+    }
+
+    .sidebar-link:hover {
+      color: var(--fg);
+      background: var(--bg-subtle);
+    }
+
+    .sidebar-link.active {
+      color: var(--accent);
+      border-left-color: var(--accent);
+      background: var(--accent-soft);
+      font-weight: 600;
+    }
+
+    /* Main Legal Document Article */
+    .doc-article {
+      max-width: 780px;
+      min-width: 0;
+    }
+
+    .doc-header {
+      padding-bottom: 24px;
+      border-bottom: 1px solid var(--border-soft);
+      margin-bottom: 28px;
+    }
+
+    .doc-title {
+      margin: 0 0 12px;
+      font-size: clamp(1.75rem, 3.2vw, 2.25rem);
+      line-height: 1.2;
+      font-weight: 700;
+      letter-spacing: -0.025em;
+      color: var(--fg);
+    }
+
+    .doc-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 18px;
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+
+    .doc-meta strong {
+      color: var(--fg-secondary);
+      font-weight: 600;
+    }
+
+    .intro-block {
+      margin-bottom: 24px;
+    }
+
+    .intro-block p {
+      margin: 0 0 14px;
+      color: var(--fg-secondary);
+    }
+
+    .summary-notice {
+      padding: 16px 18px;
+      border-radius: var(--radius);
+      border: 1px solid var(--accent-border);
+      background: var(--accent-soft);
+      color: var(--fg-secondary);
+      font-size: 0.93rem;
+      margin: 18px 0 26px;
+    }
+
+    .summary-notice strong {
+      color: var(--fg);
+    }
+
+    /* Inline Table of Contents (just like Via Privacy Policy) */
+    .inline-toc {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius);
+      padding: 18px 22px;
+      margin-bottom: 34px;
+    }
+
+    .inline-toc-title {
+      margin: 0 0 10px;
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: var(--fg);
+    }
+
+    .inline-toc ol {
+      margin: 0;
+      padding-left: 20px;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 6px 24px;
+    }
+
+    .inline-toc li {
+      font-size: 0.91rem;
+      color: var(--muted);
+    }
+
+    .inline-toc a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    .inline-toc a:hover {
+      text-decoration: underline;
+    }
+
+    /* Sections */
+    .policy-section {
+      margin-bottom: 40px;
+      scroll-margin-top: 78px;
+    }
+
+    .policy-section h2 {
+      margin: 0 0 14px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border-soft);
+      font-size: 1.32rem;
+      line-height: 1.35;
+      font-weight: 700;
+      letter-spacing: -0.015em;
+      color: var(--fg);
+    }
+
+    .policy-section h3 {
+      margin: 22px 0 8px;
+      font-size: 1.03rem;
+      line-height: 1.4;
+      font-weight: 650;
+      color: var(--fg);
+    }
+
+    .policy-section p {
+      margin: 0 0 13px;
+      color: var(--fg-secondary);
+    }
+
+    .policy-section ul {
+      margin: 8px 0 16px;
+      padding-left: 22px;
+      color: var(--fg-secondary);
+    }
+
+    .policy-section li {
+      margin-bottom: 8px;
+    }
+
+    .policy-section li strong {
+      color: var(--fg);
+      font-weight: 600;
+    }
+
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.85em;
+      background: var(--code-bg);
+      padding: 2px 6px;
+      border-radius: 5px;
+      color: var(--fg);
+      word-break: break-word;
+    }
+
+    .callout {
+      margin: 16px 0;
+      padding: 14px 16px;
+      border-radius: var(--radius);
+      border-left: 3px solid var(--accent);
+      background: var(--bg-subtle);
+      color: var(--fg-secondary);
+      font-size: 0.93rem;
+    }
+
+    .callout-success {
+      border-left-color: var(--success);
+      background: var(--success-soft);
+    }
+
+    .callout-warning {
+      border-left-color: var(--warning);
+      background: var(--warning-soft);
+    }
+
+    .callout strong {
+      color: var(--fg);
+    }
+
+    /* Clean Permissions Table */
+    .table-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      margin: 14px 0 18px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 520px;
+      font-size: 0.91rem;
+    }
+
+    thead th {
+      background: var(--bg-subtle);
+      color: var(--fg);
+      text-align: left;
+      padding: 11px 14px;
+      font-weight: 650;
+      border-bottom: 1px solid var(--border);
+    }
+
+    tbody td {
+      padding: 12px 14px;
+      border-bottom: 1px solid var(--border-soft);
+      vertical-align: top;
+      color: var(--fg-secondary);
+    }
+
+    tbody tr:last-child td {
+      border-bottom: none;
+    }
+
+    .badge {
+      display: inline-block;
+      margin-top: 5px;
+      padding: 1px 7px;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      font-weight: 600;
+    }
+
+    .badge-runtime {
+      background: var(--warning-soft);
+      color: var(--warning);
+    }
+
+    .badge-normal {
+      background: var(--success-soft);
+      color: var(--success);
+    }
+
+    /* Contact Card */
+    .contact-card {
+      margin-top: 14px;
+      padding: 18px 20px;
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      background: var(--bg-subtle);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .contact-info strong {
+      display: block;
+      color: var(--fg);
+      font-size: 0.98rem;
+      margin-bottom: 2px;
+    }
+
+    .contact-info span {
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    .contact-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      padding: 8px 16px;
+      border-radius: 8px;
+      background: var(--accent);
+      color: #ffffff;
+      text-decoration: none;
+      font-size: 0.88rem;
+      font-weight: 600;
+      border: none;
+      cursor: pointer;
+    }
+
+    .btn-primary:hover {
+      opacity: 0.92;
+      text-decoration: none;
+    }
+
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      padding: 8px 14px;
+      border-radius: 8px;
+      background: var(--bg);
+      color: var(--fg);
+      border: 1px solid var(--border);
+      font-size: 0.88rem;
+      font-weight: 500;
+      cursor: pointer;
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    a:hover {
+      text-decoration: underline;
+    }
+
+    footer {
+      border-top: 1px solid var(--border-soft);
+      padding: 24px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.85rem;
+      background: var(--bg-subtle);
+    }
+
+    footer p {
+      margin: 3px 0;
+    }
+
+    @media (max-width: 920px) {
+      .page-shell {
+        grid-template-columns: 1fr;
+        gap: 0;
+        padding: 24px 18px 60px;
+      }
+      .doc-sidebar {
+        display: none;
+      }
+      .inline-toc ol {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 560px) {
+      .navbar-inner {
+        padding: 10px 16px;
+      }
+      .hide-xs {
+        display: none;
+      }
+    }
+
+    @media print {
+      .navbar, .doc-sidebar, .contact-actions {
+        display: none !important;
+      }
+      body {
+        background: #ffffff;
+        color: #111827;
+        font-size: 11pt;
+      }
+      .page-shell {
+        display: block;
+        padding: 0;
+      }
+      .doc-article {
+        max-width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="navbar">
+    <div class="navbar-inner">
+      <a class="brand" href="#top" aria-label="WOW Browser Privacy Policy">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none">
+            <path d="M3.2 7.2L6.6 17.2L10.3 9.2L13.7 17.2L17.1 9.2L20.8 7.2" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+        </span>
+        <span>WOW Browser</span>
+        <span class="brand-divider hide-xs">/</span>
+        <span class="brand-doc hide-xs">Docs</span>
+      </a>
+
+      <div class="nav-actions">
+        <button type="button" class="nav-btn" id="themeToggle" aria-label="Switch light or dark theme">
+          <span id="themeToggleLabel">Dark Mode</span>
+        </button>
+        <button type="button" class="nav-btn" onclick="window.print()" aria-label="Print or save as PDF">
+          <span class="hide-xs">Print / PDF</span>
+          <span style="display:none;" aria-hidden="true">PDF</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div class="page-shell" id="top">
+    <!-- Desktop Outline Sidebar -->
+    <aside class="doc-sidebar" aria-label="Document outline">
+      <h2 class="sidebar-heading">On this page</h2>
+      <ul class="sidebar-nav">
+        <li><a class="sidebar-link active" href="#section-1">1. Collect &amp; Use Information</a></li>
+        <li><a class="sidebar-link" href="#section-2">2. How We Store Data</a></li>
+        <li><a class="sidebar-link" href="#section-3">3. Share, Transfer &amp; Disclose</a></li>
+        <li><a class="sidebar-link" href="#section-4">4. Third-Party Services</a></li>
+        <li><a class="sidebar-link" href="#section-5">5. How We Protect Data</a></li>
+        <li><a class="sidebar-link" href="#section-6">6. Manage Your Information</a></li>
+        <li><a class="sidebar-link" href="#section-7">7. Minors &amp; Policy Updates</a></li>
+        <li><a class="sidebar-link" href="#section-8">8. How to Contact Us</a></li>
+      </ul>
+    </aside>
+
+    <!-- Main Privacy Policy Document -->
+    <main class="doc-article">
+      <div class="doc-header">
+        <h1 class="doc-title">WOW Browser Privacy Policy</h1>
+        <div class="doc-meta">
+          <span><strong>Updated Date:</strong> December 12, 2026</span>
+          <span><strong>Effective Date:</strong> December 12, 2026</span>
+          <span><strong>Application ID:</strong> <code>com.wowbrowser.app</code></span>
+        </div>
+      </div>
+
+      <div class="intro-block">
+        <p>
+          WOW Browser (referred to as &ldquo;WOW Browser&rdquo;, &ldquo;we&rdquo;, &ldquo;our&rdquo;, or &ldquo;the Application&rdquo;) is a lightweight, local-first Android web browser. We attach great importance to protecting your personal information and privacy. Before using WOW Browser, please read and understand this Privacy Policy carefully.
+        </p>
+        <p>
+          This Privacy Policy explains how WOW Browser handles information when you browse the web, manage bookmarks and passwords, scan QR codes, download files, or configure browser settings on your Android device.
+        </p>
+      </div>
+
+      <div class="summary-notice">
+        <strong>Core Privacy Commitment:</strong> WOW Browser is built with a <strong>local-first, zero-tracking</strong> architecture. We do <strong>not</strong> require user accounts, do <strong>not</strong> operate developer cloud servers, do <strong>not</strong> sell your data, and do <strong>not</strong> embed third-party advertising or analytics SDKs.
+      </div>
+
+      <nav class="inline-toc" aria-label="Table of Contents">
+        <div class="inline-toc-title">Table of Contents</div>
+        <ol>
+          <li><a href="#section-1">How we collect and use your personal information</a></li>
+          <li><a href="#section-2">How we store your personal information</a></li>
+          <li><a href="#section-3">How we share, transfer, and publicly disclose your personal information</a></li>
+          <li><a href="#section-4">How third-party products or services obtain your personal information</a></li>
+          <li><a href="#section-5">How we protect your personal information</a></li>
+          <li><a href="#section-6">How you manage your personal information</a></li>
+          <li><a href="#section-7">Protection of minors and updates to our policy</a></li>
+          <li><a href="#section-8">How to contact us</a></li>
+        </ol>
+      </nav>
+
+      <!-- Section 1 -->
+      <section class="policy-section" id="section-1">
+        <h2>1. How We Collect and Use Your Personal Information</h2>
+        <p>
+          We follow the principles of legality, transparency, and data minimization. WOW Browser does not collect your browsing history, search queries, bookmarks, or passwords onto developer servers. Certain data is processed <strong>locally on your device</strong> strictly to deliver core browser functionality:
+        </p>
+
+        <h3>1.1 Basic Web Browsing &amp; Local Preferences</h3>
+        <p>
+          To provide normal browser functions—including tabs, tab groups, bookmarks, browsing history, homepage shortcuts, offline saved pages (<code>.mht</code>), per-site ad-block allowlists, per-site permission rules, and appearance settings—WOW Browser stores this information locally in the application&rsquo;s sandboxed SQLite Room database (<code>wow_browser_db</code>) and AndroidX DataStore (<code>wow_browser_preferences</code>).
+        </p>
+
+        <h3>1.2 Saved Passwords &amp; Auto-Fill Vault</h3>
+        <p>
+          Only when you explicitly confirm saving a website login or add a credential manually in <strong>Settings &rarr; Privacy &rarr; Saved passwords</strong>, WOW Browser stores the normalized <code>https://</code> origin, username, and password locally on your device using Jetpack Security <code>EncryptedSharedPreferences</code> (AES256-SIV key encryption and AES256-GCM value encryption) backed by an Android Keystore <code>AES256_GCM</code> MasterKey.
+        </p>
+
+        <h3>1.3 Private / Incognito Browsing</h3>
+        <p>
+          When you open an Incognito Tab, WOW Browser isolates cookies, cache, and DOM storage inside a dedicated AndroidX WebKit <code>MULTI_PROFILE</code> container (<code>wow_private_profile</code>) and enables Android <code>FLAG_SECURE</code> to prevent screenshots and Recent Apps thumbnail previews. Browsing history, search suggestions, and password save prompts are disabled in Incognito tabs.
+        </p>
+
+        <h3>1.4 Scanning QR Codes</h3>
+        <p>
+          When you open the built-in QR Code Scanner, WOW Browser requests the Android <code>CAMERA</code> permission at runtime. Camera preview frames are decoded 100% locally in device memory via CameraX and ZXing to extract the QR link or text; images and video frames are never saved to storage or uploaded anywhere.
+        </p>
+
+        <h3>1.5 Voice Search &amp; Website Hardware Permissions</h3>
+        <p>
+          When you tap the Voice Search microphone icon, WOW Browser launches Android&rsquo;s system Speech Recognizer (<code>RecognizerIntent.ACTION_RECOGNIZE_SPEECH</code>) for Hindi or English voice input. WOW Browser never records audio in the background. When an <code>https://</code> website requests Camera, Microphone, or Location access, WOW Browser requires both your explicit in-app site approval and Android&rsquo;s system runtime permission. Insecure <code>http://</code> pages are automatically denied these permissions.
+        </p>
+
+        <h3>1.6 Downloading Files &amp; Uploading Files to Websites</h3>
+        <p>
+          Before downloading any file, WOW Browser shows a confirmation dialog with the filename and size. Downloads transfer directly between your device and the target server with HTTP Range pause/resume support, and use a foreground notification service only while transfers are active. When you choose to upload a file on a website, WOW Browser invokes Android&rsquo;s zero-permission system file picker—broad storage permissions such as <code>READ_EXTERNAL_STORAGE</code>, <code>READ_MEDIA_IMAGES</code>, or <code>READ_MEDIA_VIDEO</code> are never requested.
+        </p>
+
+        <h3>1.7 Clipboard Access</h3>
+        <p>
+          WOW Browser reads the device clipboard locally only when you explicitly choose to paste text or a link into the address bar or a webpage. We do not collect or upload clipboard contents. When you copy a saved password from the Password Manager, WOW Browser marks it with <code>ClipDescription.EXTRA_IS_SENSITIVE</code> (hiding plaintext previews on Android 13+) and automatically clears it after 30 seconds only if the clipboard still holds that password.
+        </p>
+
+        <h3>1.8 On-Device Tools (Ad Blocker, Reader TTS, Key Points &amp; PDF Viewer)</h3>
+        <p>
+          Built-in ad and tracker blocking runs locally using a bundled host list (<code>assets/adblock_hosts.txt</code>) and cosmetic rules without transmitting visited URLs off-device. Webpage Key Points extraction runs locally on-device, Reader Mode Text-to-Speech uses Android&rsquo;s local <code>TextToSpeech</code> engine, and downloaded PDFs render locally via Android&rsquo;s <code>PdfRenderer</code>.
+        </p>
+
+        <h3>1.9 Summary of Device Permissions</h3>
+        <p>Permissions are never enabled silently for tracking and are requested strictly on an opt-in, least-privilege basis:</p>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th style="width: 34%;">Android Permission</th>
+                <th>Purpose &amp; Scope</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><code>INTERNET</code> &amp; <code>ACCESS_NETWORK_STATE</code><br /><span class="badge badge-normal">Normal</span></td>
+                <td>Load websites, check network availability, perform searches, load favicons, and download files.</td>
+              </tr>
+              <tr>
+                <td><code>CAMERA</code><br /><span class="badge badge-runtime">Runtime Opt-In</span></td>
+                <td>Scan QR codes locally in memory or grant WebRTC camera access to an approved <code>https://</code> website.</td>
+              </tr>
+              <tr>
+                <td><code>RECORD_AUDIO</code> &amp; <code>MODIFY_AUDIO_SETTINGS</code><br /><span class="badge badge-runtime">Runtime Opt-In</span></td>
+                <td>System Voice Search when tapped, or microphone audio capture on an approved <code>https://</code> website.</td>
+              </tr>
+              <tr>
+                <td><code>ACCESS_FINE_LOCATION</code> &amp; <code>ACCESS_COARSE_LOCATION</code><br /><span class="badge badge-runtime">Runtime Opt-In</span></td>
+                <td>Provide HTML5 Geolocation strictly to an <code>https://</code> website you explicitly approve.</td>
+              </tr>
+              <tr>
+                <td><code>POST_NOTIFICATIONS</code><br /><span class="badge badge-runtime">Android 13+ Opt-In</span></td>
+                <td>Display live download progress and completion notifications in the status bar.</td>
+              </tr>
+              <tr>
+                <td><code>FOREGROUND_SERVICE</code> &amp; <code>FOREGROUND_SERVICE_DATA_SYNC</code><br /><span class="badge badge-normal">Active Downloads</span></td>
+                <td>Keep user-initiated downloads running reliably with a visible progress notification; stops immediately when finished, paused, or cancelled.</td>
+              </tr>
+              <tr>
+                <td><code>USE_BIOMETRIC</code><br /><span class="badge badge-normal">On-Device Only</span></td>
+                <td>Verify your identity via Android <code>BiometricPrompt</code> / <code>KeyguardManager</code> before revealing, copying, or editing saved passwords.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Section 2 -->
+      <section class="policy-section" id="section-2">
+        <h2>2. How We Store Your Personal Information</h2>
+        <h3>2.1 Storage Location</h3>
+        <p>
+          All personal browsing data, bookmarks, history, settings, offline pages, and encrypted passwords created inside WOW Browser are stored <strong>exclusively on your Android device</strong> within the application&rsquo;s private sandboxed storage. WOW Browser does not transmit or store your personal data on developer servers in any region.
+        </p>
+
+        <h3>2.2 Retention Period</h3>
+        <p>
+          Local data remains on your device only for as long as you choose to keep it. Data is immediately removed when you delete individual items, run <strong>Clear browsing data</strong>, enable automatic history deletion (7, 30, or 90 days), enable <strong>Clear data on exit</strong>, close your last Incognito tab, or uninstall WOW Browser.
+        </p>
+
+        <div class="callout callout-success">
+          <strong>Cloud Backup Exclusion:</strong> WOW Browser sets <code>android:allowBackup="false"</code> along with strict data extraction rules so your browsing history, cookies, WebView profiles, and encrypted password vault are excluded from Google Drive cloud backups and unencrypted device transfers.
+        </div>
+      </section>
+
+      <!-- Section 3 -->
+      <section class="policy-section" id="section-3">
+        <h2>3. How We Share, Transfer, and Publicly Disclose Your Personal Information</h2>
+        <ul>
+          <li><strong>Sharing:</strong> We do not sell, rent, trade, or share your personal information with any third-party companies, advertisers, data brokers, or individuals.</li>
+          <li><strong>Transfer:</strong> Because WOW Browser does not collect or maintain user data on developer servers, we do not transfer personal user databases in connection with any merger, acquisition, or asset transfer.</li>
+          <li><strong>Public Disclosure:</strong> We will never publicly disclose your personal information.</li>
+          <li><strong>Legal Compliance:</strong> If required by applicable law, regulation, or lawful judicial process, we will comply strictly as required—noting that WOW Browser does not hold remote copies of your browsing activity, bookmarks, or saved passwords.</li>
+        </ul>
+      </section>
+
+      <!-- Section 4 -->
+      <section class="policy-section" id="section-4">
+        <h2>4. How Third-Party Products or Services Obtain Your Personal Information</h2>
+        <p>
+          WOW Browser embeds <strong>zero third-party advertising SDKs, zero analytics SDKs, and zero telemetry or crash-reporting trackers</strong> (Android WebView metrics reporting is explicitly opted out via <code>android.webkit.WebView.MetricsOptOut = true</code>).
+        </p>
+        <p>
+          Because WOW Browser is a web browser, your device connects directly over encrypted <strong>HTTPS/TLS</strong> to external websites and browser-integrated services that you choose to use. Those third-party services operate under their own privacy policies:
+        </p>
+        <ul>
+          <li><strong>Selected Search Engine:</strong> Address-bar search queries are sent directly over HTTPS to the search engine you select (Google, DuckDuckGo, Bing, Brave Search, Startpage, or Yahoo). You may switch engines anytime in <strong>Settings &rarr; Search settings</strong>.</li>
+          <li><strong>Optional Real-Time Search Suggestions (Default OFF):</strong> By default, WOW Browser only shows local on-device bookmark and history suggestions. Only if you manually turn on <strong>Real-time search suggestions</strong> in <strong>Settings &rarr; Privacy</strong> (and never in Incognito mode), your typed prefix is sent over HTTPS to <code>https://suggestqueries.google.com/complete/search</code>.</li>
+          <li><strong>Website Favicons:</strong> To display site icons next to tabs, bookmarks, and history entries, WOW Browser requests favicons over HTTPS from <code>https://www.google.com/s2/favicons</code> using the website&rsquo;s domain name.</li>
+          <li><strong>Google Safe Browsing:</strong> Provided through Android System WebView to warn you against phishing and malware sites. You can disable Safe Browsing anytime in <strong>Settings &rarr; Privacy</strong> or <strong>Settings &rarr; Advanced</strong>.</li>
+          <li><strong>Webpage Translation (On Demand):</strong> Only when you explicitly tap <strong>Translate</strong> in the browser menu, the active page URL is opened over HTTPS via <code>https://translate.google.com</code>.</li>
+          <li><strong>Websites &amp; Custom UserScripts:</strong> Any third-party websites you visit or custom UserScripts you choose to add are controlled by their respective providers and governed by their own privacy terms.</li>
+        </ul>
+
+        <div class="callout callout-warning">
+          <strong>HTTPS vs. Legacy HTTP Websites:</strong> All browser-initiated services use HTTPS/TLS. Because WOW Browser is a general-purpose browser (<code>android:usesCleartextTraffic="true"</code>), if you intentionally visit a legacy <code>http://</code> website, traffic with that site is unencrypted. WOW Browser marks <code>http://</code> sites as &ldquo;Not Secure&rdquo; and automatically blocks password saving/autofill, camera, microphone, and location on all <code>http://</code> pages.
+        </div>
+      </section>
+
+      <!-- Section 5 -->
+      <section class="policy-section" id="section-5">
+        <h2>5. How We Protect Your Personal Information</h2>
+        <p>We implement strong, industry-standard on-device security safeguards to protect your data against unauthorized access, alteration, or disclosure:</p>
+        <ul>
+          <li><strong>Hardware-Backed Encryption &amp; Fail-Closed Vault:</strong> Saved passwords are encrypted via Android Keystore <code>AES256-GCM</code> / <code>AES256-SIV</code>. WOW Browser never falls back to unencrypted <code>SharedPreferences</code>; if hardware encryption cannot initialize, password saving and auto-fill fail closed (disabled).</li>
+          <li><strong>Biometric &amp; Device Lock Protection:</strong> Viewing, copying, or editing saved credentials requires Android Biometric or Device Credential verification. Biometric templates never leave Android OS.</li>
+          <li><strong>Strict HTTPS Origin Auto-Fill:</strong> Credential auto-fill runs strictly on main-frame <code>https://</code> pages without SSL certificate errors via AndroidX WebKit <code>WebMessageListener</code> and blocks insecure or cross-domain form actions.</li>
+          <li><strong>Fail-Closed Incognito Isolation:</strong> Incognito tabs use an isolated WebView profile and <code>FLAG_SECURE</code> screen protection; if profile isolation is unavailable, private loading fails closed rather than falling back to the normal profile.</li>
+          <li><strong>Safe Download Redirects:</strong> Active downloads strip cookies on cross-host redirects and validate range headers before resuming partial transfers.</li>
+        </ul>
+      </section>
+
+      <!-- Section 6 -->
+      <section class="policy-section" id="section-6">
+        <h2>6. How You Manage Your Personal Information</h2>
+        <p>You have full, direct control over all data stored inside WOW Browser at any time without needing to file a request:</p>
+        <ul>
+          <li><strong>Access, Edit &amp; Export:</strong> Manage or export bookmarks (JSON/HTML) in <strong>Menu &rarr; Bookmarks</strong> and view, edit, or delete individual logins in <strong>Menu &rarr; Settings &rarr; Privacy &rarr; Saved passwords</strong>.</li>
+          <li><strong>Clear Browsing Data:</strong> Selectively or completely clear Browsing History, Cache, Cookies, DOM Storage, Per-Site Permissions, and Ad-Block Allowlists in <strong>Menu &rarr; Settings &rarr; Privacy &rarr; Clear browsing data</strong> or the <strong>Privacy &amp; Security Dashboard</strong>.</li>
+          <li><strong>Automated Cleanup:</strong> Set an automatic history expiration schedule (7, 30, or 90 days) or enable <strong>Clear data on exit</strong> in <strong>Menu &rarr; Settings &rarr; Privacy</strong>.</li>
+          <li><strong>Change Permission Authorization:</strong> Disable Camera, Microphone, or Location globally in <strong>Menu &rarr; Settings &rarr; Privacy &rarr; Site permissions</strong>, revoke individual site rules in the <strong>Privacy Dashboard</strong>, or manage OS-level permissions in Android Settings.</li>
+          <li><strong>Permanent Removal:</strong> Uninstalling WOW Browser from your Android device immediately and permanently erases all local databases, encrypted credentials, offline pages, and preferences.</li>
+        </ul>
+      </section>
+
+      <!-- Section 7 -->
+      <section class="policy-section" id="section-7">
+        <h2>7. Protection of Minors and Updates to Our Policy</h2>
+        <h3>7.1 Protection of Minors</h3>
+        <p>
+          WOW Browser is a general-purpose web browser and does not knowingly collect, remotely store, or share personal information from children or minors. Parents and guardians can configure safe search engines and manage device-level controls at any time.
+        </p>
+
+        <h3>7.2 Updates to This Policy</h3>
+        <p>
+          We may update this Privacy Policy from time to time to reflect security improvements, browser updates, or changes in applicable laws. When we update this policy, we will revise the &ldquo;Updated Date&rdquo; at the top of this page. The latest version is always available both at this public URL and inside the app under <strong>Settings &rarr; Privacy &rarr; Privacy policy</strong> and <strong>Settings &rarr; About &rarr; Privacy policy</strong>.
+        </p>
+      </section>
+
+      <!-- Section 8 -->
+      <section class="policy-section" id="section-8">
+        <h2>8. How to Contact Us</h2>
+        <p>
+          If you have any questions, suggestions, or concerns regarding this Privacy Policy or personal information protection in WOW Browser (<code>com.wowbrowser.app</code>), please contact the developer directly via email:
+        </p>
+
+        <div class="contact-card">
+          <div class="contact-info">
+            <strong>WOW Browser Developer Support</strong>
+            <span id="devEmailText">Vishnu387kumar@gmail.com</span>
+          </div>
+          <div class="contact-actions">
+            <a class="btn-primary" href="mailto:Vishnu387kumar@gmail.com?subject=WOW%20Browser%20Privacy%20Policy%20Inquiry">Email Developer</a>
+            <button type="button" class="btn-secondary" id="copyEmailBtn">Copy Email</button>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <footer>
+    <p><strong>WOW Browser</strong> (<code>com.wowbrowser.app</code>) &mdash; Fast. Lightweight. Private.</p>
+    <p>Local-First Android Web Browser &bull; Effective December 12, 2026</p>
+  </footer>
+
+  <script>
+    (function () {
+      var root = document.documentElement;
+      var toggleBtn = document.getElementById('themeToggle');
+      var toggleLabel = document.getElementById('themeToggleLabel');
+      var stored = null;
+      try { stored = localStorage.getItem('wow_policy_theme'); } catch (e) {}
+
+      function isDarkNow() {
+        var explicit = root.getAttribute('data-theme');
+        if (explicit === 'dark') return true;
+        if (explicit === 'light') return false;
+        return window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+      }
+
+      function syncThemeLabel() {
+        if (!toggleLabel) return;
+        toggleLabel.textContent = isDarkNow() ? 'Light Mode' : 'Dark Mode';
+      }
+
+      if (stored === 'dark' || stored === 'light') {
+        root.setAttribute('data-theme', stored);
+      }
+      syncThemeLabel();
+
+      if (toggleBtn) {
+        toggleBtn.addEventListener('click', function () {
+          var next = isDarkNow() ? 'light' : 'dark';
+          root.setAttribute('data-theme', next);
+          try { localStorage.setItem('wow_policy_theme', next); } catch (e) {}
+          syncThemeLabel();
+        });
+      }
+
+      var copyBtn = document.getElementById('copyEmailBtn');
+      if (copyBtn) {
+        copyBtn.addEventListener('click', function () {
+          var email = 'Vishnu387kumar@gmail.com';
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(email).then(function () {
+              copyBtn.textContent = 'Copied!';
+              setTimeout(function () { copyBtn.textContent = 'Copy Email'; }, 2000);
+            }).catch(function () {});
+          }
+        });
+      }
+
+      var links = Array.prototype.slice.call(document.querySelectorAll('.sidebar-link'));
+      var sections = links.map(function (l) {
+        return document.querySelector(l.getAttribute('href'));
+      }).filter(Boolean);
+
+      if ('IntersectionObserver' in window && sections.length > 0) {
+        var obs = new IntersectionObserver(function (entries) {
+          entries.forEach(function (entry) {
+            if (entry.isIntersecting) {
+              var id = '#' + entry.target.id;
+              links.forEach(function (l) {
+                l.classList.toggle('active', l.getAttribute('href') === id);
+              });
+            }
+          });
+        }, { rootMargin: '-15% 0px -70% 0px' });
+        sections.forEach(function (sec) { obs.observe(sec); });
+      }
+    })();
+  </script>
+</body>
+</html>
